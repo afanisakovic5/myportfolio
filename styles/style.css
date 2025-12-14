@@ -1,0 +1,274 @@
+@import url(themes.css);
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", Arial, sans-serif;
+  background-color: var(--color-bg-worange);
+}
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+h1,
+h2,
+h3 {
+  font-weight: 520;
+  color: var(--color-text-dark);
+  line-height: 1.3;
+  margin: 1em 0 0.5em;
+}
+#CV h2{
+  display: inline-block;
+}
+
+
+* {
+  justify-content: center;
+}
+
+.page-header h3{
+ display: inline-block; 
+   color: var(--color-text-light-header);
+   margin: 0;
+}
+
+.page-header a, button{
+text-decoration: none;
+  color: var(--color-text-light-header);
+  background-color: var(--color-text-dark-header);
+}
+button{
+  border:none;
+  cursor:pointer;
+  font-size: inherit;
+}
+.page-header{
+    display: grid;
+  grid-template-columns: 2fr repeat(7,1fr);
+  gap: 10px;
+  padding: 10px;
+
+  background-color: var(--color-text-dark-header);
+}
+.foot{
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  padding: 10px;
+  background-color: var(--color-text-dark-header);
+}
+.foot span{
+    color: var(--color-text-light-header);
+    text-align: center;
+}
+.foot a{
+text-decoration: none;
+  color: var(--color-text-light-header);
+     text-align: center;
+}
+body {
+  list-style: none;
+  justify-content: center;
+  gap: 2rem;
+}
+.section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+#gallery figure img,video{
+  width:300px;
+}
+.section .card img{
+width: 100%;
+height:auto;
+}
+#heromain h1{
+font-size: 5rem;
+text-transform: uppercase;
+letter-spacing: 0.1rem;
+color:var(--color-text-both);
+}
+#heromain h2{
+font-size: 3rem;
+color:var(--color-text-both);
+}
+a{
+  text-decoration: none;
+  color:var(--color-text-dark)
+}
+a:hover{
+  transform: translateY(-20px);
+}
+/*https://www.w3schools.com/css/css3_animations.asp je izvor inspiracije za animaciju ali kod je stvarno jednostavan*/
+@keyframes myAnimation {
+  from {background-color: var(--color-text-dark-header);}
+  to {background-color: var(--colot-accent-hover);}
+}
+.page-header a:hover,button:hover{
+animation: myAnimation 2s infinite alternate;
+}
+#contactmain{
+   min-height:100vh;
+min-width:90vw;
+}
+/*preuzeo sam margine padding i nijanse za kontakt formu s ove stranice https://www.w3schools.com/howto/howto_css_contact_form.asp */
+input[type=text], input[type=email], input[type=tel] {
+  width: 100%; 
+  padding: 12px; 
+  border: 1px solid var(--color-form-gray); 
+  border-radius: 4px; 
+  box-sizing: border-box; 
+  margin-top: 6px; 
+  margin-bottom: 16px; 
+}
+input[type=submit] {
+  background-color: var(--color-form-submit);
+  color: var(--color-text-light-header);
+  padding: 12px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+input[type=submit]:hover {
+  background-color: var(--color-form-hover);
+}
+#blogmain{
+  min-height:100vh/*da mi footer ne bi bio previsoko*/
+}
+#heromain {
+  height:100vh;
+min-width:100vw; 
+background-image: url(../resources/pic4.png);
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat; 
+  font-size: 1.5rem;
+color:var(--color-text-both);
+
+}
+#heromain h1{
+margin-top: 0;
+}
+.main{
+  display:grid;
+  grid-template-areas: 
+  "left center right";
+  grid-template-columns: 1fr 2fr 1fr;
+  grid-template-rows: auto;
+  color:var(--color-text-dark)
+}
+
+/*Dio koda koji sadrži .main .center je inspirisan sa petih laboratorijskih vježbi i sa interneta
+*/
+#gallery .center {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0.2rem;
+  padding: 0.2rem;
+}
+
+#gallery .center figcaption {
+  padding: 0.1rem;
+  color:  var(--color-text-mid-gray);
+}
+#gallery .center figure {
+  margin: 0;
+  border-radius: 8px;
+  background: var(--color-text-light);
+  text-align: center;
+}
+.card {
+  background-color: var(--color-text-light);
+  border-radius: 8px;
+  padding-bottom: 0.4rem;
+box-shadow: var(--shadow-card-strong);
+}
+/*Uredivanje za tabelu je Microsoft Copilota*/
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-table-bg);
+  font-size: 0.95rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+
+th {
+  background-color: var(--color-bg-worange); 
+  color: var(--color-text-dark);              
+  padding: 12px;
+  font-weight: 600;
+  text-align: left;
+}
+
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  color: var(--color-text-dark);
+  background-color: var(--color-table-data-bg);
+}
+
+
+tr:nth-child(even) {
+  background-color: var(--color-table-nth-child); 
+}
+
+tr:hover {
+  background-color: var(--color-table-hover); 
+  transition: background-color 0.2s ease-in-out;
+}
+
+.table-container {
+  overflow-x: auto;
+  margin: 1rem 0;
+  border-radius: 6px;
+}
+.progress{
+ width: 100%;
+border-radius: 5px;
+overflow: hidden;
+}
+.progress-bar{
+width: 100%;
+
+border-radius: 5px;
+overflow: hidden;
+}
+article figure{
+padding:0;
+margin:0;   
+
+}
+
+@media only screen and (max-width: 600px){
+.main {
+grid-template-areas: "center";
+grid-template-columns: 1fr;
+
+}
+#heromain{
+  background-image: url(../resources/pic14.png);
+
+}
+#heromain h1{
+  
+  font-size: 3rem;
+}
+#heromain h2{
+  font-size: 2rem;
+  
+}
+.page-header{
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-rows:1fr 1fr;
+} 
+} 
+  
